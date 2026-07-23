@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: rsr-eo-bridge
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: RSR_EO_HOST
+        value: ftps.rsrgroup.com
+      - key: RSR_EO_PORT
+        value: "21"
+      - key: RSR_EO_SECURE
+        value: "true"
+      - key: RSR_EO_DIR_IN
+        value: eo/incoming
+      - key: RSR_EO_DIR_OUT
+        value: eo/outgoing
+      - key: RSR_EO_USER
+        sync: false
+      - key: RSR_EO_PASS
+        sync: false
+      - key: BRIDGE_KEY
+        sync: false
